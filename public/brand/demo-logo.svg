@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <path d="M60 6 L112 24 V70 C112 102 90 124 60 134 C30 124 8 102 8 70 V24 Z" fill="#fff" stroke="#0f7a4a" stroke-width="6"/>
+  <path d="M60 30 L92 42 L60 54 L28 42 Z" fill="#0f7a4a"/>
+  <path d="M40 54 V76 C40 84 50 90 60 90 C70 90 80 84 80 76 V54 L60 62 Z" fill="#0f7a4a"/>
+  <rect x="88" y="44" width="4" height="26" fill="#d9822b"/>
+  <text x="60" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f7a4a">DEMO</text>
+</svg>

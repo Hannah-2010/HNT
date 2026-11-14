@@ -1,0 +1,41 @@
+{
+  "name": "hosokhoahoc",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "shot": "node scripts/shot.mjs"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "docx": "^9.10.0",
+    "jose": "^6.2.12",
+    "lucide-react": "^1.55.0",
+    "mammoth": "^1.13.0",
+    "next": "16.4.0",
+    "pdf-lib": "^1.17.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "unpdf": "^1.8.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/tinos": "^0.4.2",
+    "@napi-rs/canvas": "^1.0.11",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.0",
+    "mupdf": "^1.28.1",
+    "playwright": "^1.64.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@12.11.2"
+}

@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  /* Bảng màu lấy từ logo HCMUTE: xanh dương (chữ HCM-UTE, vòng tròn), đỏ (bàn tay), cam (ngọn lửa) */
+  --bg: #ffffff;
+  --bg-subtle: #f3f7fc;       /* header bảng, nền phụ: xanh rất nhạt */
+  --bg-inverse: #e6f0fa;      /* khối nhấn sáng */
+  --sidebar: #e4eefa;         /* thanh bên trái: xanh dương nhạt */
+  --sidebar-deep: #d4e4f5;
+  --sidebar-line: #bfd4ec;
+  --fg: #0c1b33;              /* xanh navy gần đen */
+  --fg-muted: #4a5f7d;
+  --fg-faint: #5f7294;        /* chữ phụ: đạt tương phản 4,8:1 trên nền trắng (bản cũ #7b8ca6 chỉ 3,4:1) */
+  --border: #dde6f1;
+  --border-strong: #c2d0e2;
+  --accent: #0b5aa8;          /* xanh logo */
+  --accent-strong: #08407a;   /* xanh navy: hover / nhấn mạnh */
+  --accent-fg: #ffffff;
+  --brand-red: #d9382d;       /* đỏ logo: thông báo, cảnh báo nhỏ */
+  --brand-orange: #f08a24;    /* cam ngọn lửa: điểm nhấn rất nhỏ */
+  --success: #12805c;
+  --danger: #c62828;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-subtle: var(--bg-subtle);
+  --color-inverse: var(--bg-inverse);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-deep: var(--sidebar-deep);
+  --color-sidebar-line: var(--sidebar-line);
+  --color-accent-strong: var(--accent-strong);
+  --color-brand-red: var(--brand-red);
+  --color-brand-orange: var(--brand-orange);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  /* Toàn web dùng MỘT kiểu chữ (Inter); font-display chỉ là tên lớp cho tiêu đề, cùng phông */
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-inter), system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Hiệu ứng xuất hiện cho hộp thoại và thông báo nổi (ngắn, không gây chú ý quá mức) */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.modal-in {
+  animation: modal-in 0.18s ease-out;
+}
+.overlay-in {
+  animation: overlay-in 0.15s ease-out;
+}
+.toast-in {
+  animation: toast-in 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* In / xuất PDF: chỉ in bản xem trước CV, bỏ thanh bên, logo chìm và điều khiển */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #cv-print,
+  #cv-print * {
+    visibility: visible;
+  }
+  #cv-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

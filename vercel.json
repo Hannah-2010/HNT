@@ -1,0 +1,7 @@
+{
+  "regions": ["hnd1"],
+  "crons": [
+    { "path": "/api/cron/backup?part=db", "schedule": "0 20 * * 0" },
+    { "path": "/api/cron/backup?part=pdf", "schedule": "0 21 * * *" }
+  ]
+}
